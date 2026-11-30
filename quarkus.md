@@ -3,7 +3,7 @@ name: Quarkus
 status: Production-ready, Active
 javaVersion: 11+ (17+ recommended)
 learningCurve: Moderate
-lastRelease: 3.40.1.2
+lastRelease: 4.0.1
 lastReleaseHref: https://github.com/quarkusio/quarkus/releases
 learnMoreText: Quarkus Official Website
 learnMoreHref: https://quarkus.io/

@@ -3,7 +3,7 @@ name: Javalin
 status: Production-ready, Active
 javaVersion: 17+
 learningCurve: Easy
-lastRelease: javalin-parent-7.2.4
+lastRelease: javalin-parent-7.3.0
 lastReleaseHref: https://github.com/javalin/javalin/releases
 learnMoreText: Javalin Official Website
 learnMoreHref: https://javalin.io/
