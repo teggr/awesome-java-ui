@@ -3,7 +3,7 @@ name: Shadleaf
 status: Active
 javaVersion: 17+ (Spring Boot 4)
 learningCurve: Easy
-lastRelease: 1.1.0
+lastRelease: 1.2.0
 lastReleaseHref: https://github.com/wimdeblauwe/shadleaf/releases
 learnMoreText: Shadleaf Website
 learnMoreHref: https://shadleaf.dev
@@ -29,7 +29,7 @@ Shadleaf brings shadcn/ui-style components to Spring Boot and Thymeleaf. Add the
 ## Code Example
 
 ```html
-<!-- pom.xml: io.github.wimdeblauwe:shadleaf-spring-boot-starter:1.0.3 -->
+<!-- pom.xml: io.github.wimdeblauwe:shadleaf-spring-boot-starter:1.2.0 -->
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl">
 <head>
   <th:block th:replace="~{sl/layout :: theme-script}"></th:block>
