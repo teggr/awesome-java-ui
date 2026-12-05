@@ -89,6 +89,18 @@ test("ModernUI is included with its local screenshot and thumbnail", async () =>
   assert.ok((await stat(new URL("images/thumbnail-modernui.png", root))).size > 0);
 });
 
+test("Shadleaf is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("shadleaf.md", root), "utf8");
+  const html = await read("shadleaf.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/shadleaf\.dev$/m);
+  assert.match(markdown, /^lastRelease: 1\.2\.0$/m);
+  assert.match(markdown, /shadleaf-spring-boot-starter:1\.2\.0/);
+  assert.match(markdown, /^image: images\/ui-shadleaf\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-shadleaf\.png"/);
+  assert.ok((await stat(new URL("images/ui-shadleaf.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-shadleaf.png", root))).size > 0);
+});
+
 test("tag pages use the shared directory layout and show accurate result counts", async () => {
   const html = await read("tag-terminal-ui.html");
   assert.match(html, /<main id="main-content" class="tag-page">/);
