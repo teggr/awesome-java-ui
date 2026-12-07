@@ -3,7 +3,7 @@ name: PrimeFaces
 status: Production-ready
 javaVersion: 8+
 learningCurve: Easy
-lastRelease: v16.0.3
+lastRelease: v16.0.4
 lastReleaseHref: https://github.com/primefaces/primefaces/releases
 learnMoreText: PrimeFaces Official Website
 learnMoreHref: https://primefaces.github.io/primefaces/
