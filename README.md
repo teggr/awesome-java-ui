@@ -123,7 +123,7 @@ If you're comfortable with Git and markdown:
 
 ### Option 2: Create a GitHub Issue
 If you'd like to suggest a library but don't have time for a full PR:
-1. [Create a new issue](https://github.com/YOUR_USERNAME/java-ui-the-complete-guide/issues/new)
+1. [Create a new issue](https://github.com/teggr/awesome-java-ui/issues/new)
 2. Provide at minimum:
    - **Project name**
    - **Project URL**
