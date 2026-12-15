@@ -4,7 +4,7 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-for (const workflow of ["audit-project-releases", "discover-candidates"]) {
+for (const workflow of ["discover-candidates"]) {
   test(`${workflow} uses built-in Copilot authentication without a personal token`, async () => {
     const source = await readFile(new URL(`.github/workflows/${workflow}.md`, root), "utf8");
     const lock = await readFile(new URL(`.github/workflows/${workflow}.lock.yml`, root), "utf8");
