@@ -95,8 +95,6 @@ Neither `_site/` nor `node_modules/` is committed.
 
 The **Java UI release audit** is an Orca bot automation that runs weekly on Mondays at 03:53 UTC. It compares each project's `lastRelease` value with the verified upstream source in `lastReleaseHref` (GitHub Releases/Tags or Maven Central), then opens a pull request only when it confirms a newer stable version. Entries without a supported source link are skipped. It replaces the former `audit-project-releases` GitHub Agentic Workflow and is no longer configured in this repository's GitHub Actions.
 
-Commit normal `gh aw compile` output for any remaining scheduled agentic workflows. `gh aw compile --dry-run` produces diagnostic locks that stage safe outputs rather than creating pull requests or issues; do not replace the production locks with those diagnostic files.
-
 **About Thumbnails:**
 The site uses automatically generated thumbnails for faster page loading. When you add a new image to the `images/` directory:
 1. Run `jbang GenerateThumbnails.java` to generate thumbnails
