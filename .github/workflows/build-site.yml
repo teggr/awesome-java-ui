@@ -47,7 +47,8 @@ jobs:
       - name: Build site with JBang
         run: jbang run build.java
         env:
-          POSTHOG_KEY: phc_z2WcTcL5FgWEDgnSsJ3W7jKuv9XZnypq7FJKwYGRBtnv
+          ANALYTICS_TRACKER_URL: ${{ vars.ANALYTICS_TRACKER_URL }}
+          ANALYTICS_SITE_KEY: ${{ vars.ANALYTICS_SITE_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
