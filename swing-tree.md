@@ -3,10 +3,10 @@ name: Swing-Tree
 status: Production-ready
 javaVersion: 8+
 learningCurve: Easy-Moderate
-lastRelease: 1.1.1 (October 2026)
-lastReleaseHref: https://github.com/globaltcad/swing-tree/releases
-learnMoreText: Swing-Tree GitHub
-learnMoreHref: https://github.com/globaltcad/swing-tree/tree/main
+lastRelease: 1.1.2 (November 2026)
+lastReleaseHref: https://codeberg.org/globaltcad/swing-tree/releases
+learnMoreText: Swing-Tree Codeberg
+learnMoreHref: https://codeberg.org/globaltcad/swing-tree
 image: images/ui-swing-tree.png
 tags:
     - Desktop UI
