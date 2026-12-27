@@ -58,6 +58,18 @@ test("project pages preserve official destinations, metadata and shared navigati
   assert.match(html, /id="code-example"/);
 });
 
+test("Swing-Tree links to its current Codeberg project and releases", async () => {
+  const markdown = await readFile(new URL("swing-tree.md", root), "utf8");
+  const html = await read("swing-tree.html");
+  assert.match(markdown, /^learnMoreText: Swing-Tree Codeberg$/m);
+  assert.match(markdown, /^learnMoreHref: https:\/\/codeberg\.org\/globaltcad\/swing-tree$/m);
+  assert.match(markdown, /^lastRelease: 1\.1\.2 \(November 2026\)$/m);
+  assert.match(markdown, /^lastReleaseHref: https:\/\/codeberg\.org\/globaltcad\/swing-tree\/releases$/m);
+  assert.match(html, /href="https:\/\/codeberg\.org\/globaltcad\/swing-tree"[^>]*>\s*Swing-Tree Codeberg\b/);
+  assert.match(html, /href="https:\/\/codeberg\.org\/globaltcad\/swing-tree\/releases"[^>]*>\s*1\.1\.2 \(November 2026\)\s*<\/a>/);
+  assert.doesNotMatch(html, /https:\/\/github\.com\/globaltcad\/swing-tree/);
+});
+
 test("Vitra is included with its local screenshot and thumbnail", async () => {
   const markdown = await readFile(new URL("vitra.md", root), "utf8");
   const html = await read("vitra.html");
@@ -110,6 +122,17 @@ test("luvue is included with its local screenshot and thumbnail", async () => {
   assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-luvue\.png"/);
   assert.ok((await stat(new URL("images/ui-luvue.png", root))).size > 0);
   assert.ok((await stat(new URL("images/thumbnail-luvue.png", root))).size > 0);
+});
+
+test("jfx2web is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("jfx2web.md", root), "utf8");
+  const html = await read("jfx2web.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/jfx2web\.github\.io\/$/m);
+  assert.match(markdown, /^lastRelease: 0\.1-SNAPSHOT \(no release yet\)$/m);
+  assert.match(markdown, /^image: images\/ui-jfx2web\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-jfx2web\.png"/);
+  assert.ok((await stat(new URL("images/ui-jfx2web.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-jfx2web.png", root))).size > 0);
 });
 
 test("tag pages use the shared directory layout and show accurate result counts", async () => {
