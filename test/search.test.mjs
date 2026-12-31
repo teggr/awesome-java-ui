@@ -31,6 +31,32 @@ test("project content is indexed, while catalogue, fragments and tags are not", 
   }
 });
 
+test("analytics tracker is opt-in and rendered once on complete pages", async () => {
+  const fragments = new Set(["grid-alphabetical.html", "grid-by-date.html", "grid-by-tag.html"]);
+  let trackerPages = 0;
+  let completePages = 0;
+  let siteId = null;
+
+  for (const file of await readdir(site)) {
+    if (!file.endsWith(".html") || fragments.has(file)) continue;
+    completePages++;
+    const html = await read(file);
+    const trackers = html.match(/https:\/\/analytics\.rebelcraft\.dev\/tracker\.js/g) ?? [];
+    assert.doesNotMatch(html, /posthog/i, file);
+
+    if (trackers.length > 0) {
+      assert.equal(trackers.length, 1, file);
+      const match = html.match(/data-site="([^"]+)"/);
+      assert.ok(match, file);
+      siteId ??= match[1];
+      assert.equal(match[1], siteId, file);
+      trackerPages++;
+    }
+  }
+
+  assert.ok(trackerPages === 0 || trackerPages === completePages);
+});
+
 test("homepage uses the catalogue for category and featured discovery", async () => {
   const html = await read("index.html");
   assert.ok(html.includes('class="hero-section"'), "missing hero-section");
