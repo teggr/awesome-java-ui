@@ -106,6 +106,17 @@ test("Vitra is included with its local screenshot and thumbnail", async () => {
   assert.ok((await stat(new URL("images/thumbnail-vitra.png", root))).size > 0);
 });
 
+test("MobileFX is included with its local image and thumbnail", async () => {
+  const markdown = await readFile(new URL("mobilefx.md", root), "utf8");
+  const html = await read("mobilefx.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/github\.com\/HebiRobotics\/mobilefx$/m);
+  assert.match(markdown, /^lastRelease: Unreleased \(0\.1\.0 planned\)$/m);
+  assert.match(markdown, /^image: images\/ui-mobilefx\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-mobilefx\.png"/);
+  assert.ok((await stat(new URL("images/ui-mobilefx.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-mobilefx.png", root))).size > 0);
+});
+
 test("DomUI is included with its local screenshot and thumbnail", async () => {
   const markdown = await readFile(new URL("domui.md", root), "utf8");
   const html = await read("domui.html");
@@ -180,6 +191,29 @@ test("Megalodonte is included with its local screenshot and thumbnail", async ()
   assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-megalodonte\.png"/);
   assert.ok((await stat(new URL("images/ui-megalodonte.png", root))).size > 0);
   assert.ok((await stat(new URL("images/thumbnail-megalodonte.png", root))).size > 0);
+});
+
+test("Goldberry is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("goldberry.md", root), "utf8");
+  const html = await read("goldberry.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/github\.com\/DigitalSmile\/goldberry$/m);
+  assert.match(markdown, /^javaVersion: 25\+$/m);
+  assert.match(markdown, /^lastRelease: 2026\.3 \(November 2026\)$/m);
+  assert.match(markdown, /^lastReleaseHref: https:\/\/github\.com\/DigitalSmile\/goldberry\/releases\/tag\/v2026\.3$/m);
+  assert.match(markdown, /^image: images\/ui-goldberry\.png$/m);
+  assert.match(html, /id="code-example"/);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-goldberry\.png"/);
+  assert.match(await read("index.html"), /href="goldberry\.html"/);
+  for (const [image, width, height] of [
+    ["ui-goldberry.png", 1280, 800],
+    ["thumbnail-goldberry.png", 864, 540],
+  ]) {
+    const png = await readFile(new URL(`images/${image}`, root));
+    assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(png.readUInt32BE(16), width);
+    assert.equal(png.readUInt32BE(20), height);
+    assert.ok((await stat(new URL(`images/${image}`, site))).size > 0);
+  }
 });
 
 test("tag pages use the shared directory layout and show accurate result counts", async () => {
