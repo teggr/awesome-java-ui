@@ -150,6 +150,17 @@ test("jfx2web is included with its local screenshot and thumbnail", async () => 
   assert.ok((await stat(new URL("images/thumbnail-jfx2web.png", root))).size > 0);
 });
 
+test("Harmonia is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("harmonia.md", root), "utf8");
+  const html = await read("harmonia.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/github\.com\/marccollin\/harmonia$/m);
+  assert.match(markdown, /^lastRelease: v0\.6\.0 \(December 2026\)$/m);
+  assert.match(markdown, /^image: images\/ui-harmonia\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-harmonia\.png"/);
+  assert.ok((await stat(new URL("images/ui-harmonia.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-harmonia.png", root))).size > 0);
+});
+
 test("tag pages use the shared directory layout and show accurate result counts", async () => {
   const html = await read("tag-terminal-ui.html");
   assert.match(html, /<main id="main-content" class="tag-page">/);
