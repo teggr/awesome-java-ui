@@ -139,6 +139,16 @@ test("Shadleaf is included with its local screenshot and thumbnail", async () =>
   assert.ok((await stat(new URL("images/thumbnail-shadleaf.png", root))).size > 0);
 });
 
+test("jr is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("jr.md", root), "utf8");
+  const html = await read("jr.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/jarrunner\.github\.io\/$/m);
+  assert.match(markdown, /^image: images\/ui-jr\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-jr\.png"/);
+  assert.ok((await stat(new URL("images/ui-jr.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-jr.png", root))).size > 0);
+});
+
 test("jfx2web is included with its local screenshot and thumbnail", async () => {
   const markdown = await readFile(new URL("jfx2web.md", root), "utf8");
   const html = await read("jfx2web.html");
