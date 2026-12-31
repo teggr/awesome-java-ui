@@ -243,3 +243,15 @@ test("search components and browser assets are deployed with the catalogue", asy
     assert.match(await read(file), /type="module" src="pagefind\/pagefind-component-ui\.js"/, file);
   }
 });
+
+test("luvml is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("luvml.md", root), "utf8");
+  const html = await read("luvml.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/github\.com\/luvml\/luvml$/m);
+  assert.match(markdown, /^image: images\/ui-luvml\.png$/m);
+  assert.match(html, /id="code-example"/);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-luvml\.png"/);
+  assert.match(await read("index.html"), /href="luvml\.html"/);
+  assert.ok((await stat(new URL("images/ui-luvml.png", site))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-luvml.png", site))).size > 0);
+});
