@@ -171,6 +171,17 @@ test("Harmonia is included with its local screenshot and thumbnail", async () =>
   assert.ok((await stat(new URL("images/thumbnail-harmonia.png", root))).size > 0);
 });
 
+test("Megalodonte is included with its local screenshot and thumbnail", async () => {
+  const markdown = await readFile(new URL("megalodonte.md", root), "utf8");
+  const html = await read("megalodonte.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/github\.com\/eliezer-dev-software-enginner\/megalodonte-base-desktop$/m);
+  assert.match(markdown, /^lastRelease: 0\.0\.4$/m);
+  assert.match(markdown, /^image: images\/ui-megalodonte\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-megalodonte\.png"/);
+  assert.ok((await stat(new URL("images/ui-megalodonte.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-megalodonte.png", root))).size > 0);
+});
+
 test("tag pages use the shared directory layout and show accurate result counts", async () => {
   const html = await read("tag-terminal-ui.html");
   assert.match(html, /<main id="main-content" class="tag-page">/);
