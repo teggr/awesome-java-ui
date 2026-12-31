@@ -106,6 +106,17 @@ test("Vitra is included with its local screenshot and thumbnail", async () => {
   assert.ok((await stat(new URL("images/thumbnail-vitra.png", root))).size > 0);
 });
 
+test("MobileFX is included with its local image and thumbnail", async () => {
+  const markdown = await readFile(new URL("mobilefx.md", root), "utf8");
+  const html = await read("mobilefx.html");
+  assert.match(markdown, /^learnMoreHref: https:\/\/github\.com\/HebiRobotics\/mobilefx$/m);
+  assert.match(markdown, /^lastRelease: Unreleased \(0\.1\.0 planned\)$/m);
+  assert.match(markdown, /^image: images\/ui-mobilefx\.png$/m);
+  assert.match(html, /data-pagefind-meta="thumbnail:images\/thumbnail-mobilefx\.png"/);
+  assert.ok((await stat(new URL("images/ui-mobilefx.png", root))).size > 0);
+  assert.ok((await stat(new URL("images/thumbnail-mobilefx.png", root))).size > 0);
+});
+
 test("DomUI is included with its local screenshot and thumbnail", async () => {
   const markdown = await readFile(new URL("domui.md", root), "utf8");
   const html = await read("domui.html");
