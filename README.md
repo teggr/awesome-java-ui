@@ -93,7 +93,15 @@ Neither `_site/` nor `node_modules/` is committed.
 
 ### Scheduled release audit
 
-The **Java UI release audit** is an Orca bot automation that runs weekly on Mondays at 03:53 UTC. It compares each project's `lastRelease` value with the verified upstream source in `lastReleaseHref` (GitHub Releases/Tags or Maven Central), then opens a pull request only when it confirms a newer stable version. Entries without a supported source link are skipped. It replaces the former `audit-project-releases` GitHub Agentic Workflow and is no longer configured in this repository's GitHub Actions.
+The `audit-project-releases` GitHub Agentic Workflow runs weekly on Mondays and can also be started manually from the Actions tab. It compares each project's `lastRelease` value with the verified upstream source in `lastReleaseHref` (GitHub Releases/Tags or Maven Central), then opens a pull request only when it confirms a newer stable version. Entries without a supported source link are skipped. To compile or validate the workflow locally, install the [GitHub Agentic Workflows CLI](https://github.github.com/gh-aw/) and run `gh aw compile`.
+
+The checker and site build run in ordinary runner steps before the agent starts, following the working `ci-ready-maven` release-audit pattern. The agent only reads the audit report, reviews the diff, and requests a safe-output pull request. Java/JBang never run inside the agent sandbox, avoiding its separate tool-discovery, command-approval, network and TLS boundaries. Unexpected checker or build failures stop the job before the agent starts; certificate and hostname verification remain enabled.
+
+Commit normal `gh aw compile` output for scheduled workflows. `gh aw compile --dry-run` produces diagnostic locks that stage safe outputs rather than creating pull requests or issues; do not replace the production locks with those diagnostic files.
+
+Copilot inference uses the built-in GitHub Actions token with `copilot-requests: write`, as in candidate discovery; no `COPILOT_GITHUB_TOKEN` repository secret is required.
+
+Bash permissions match Copilot command identifiers (`jbang`, `command`, `git status`, `git diff`), not full invocations with arguments. The audit prompt separately limits the permitted invocations and requires standalone commands without pipes, redirections or chaining. When adding a command, check its identifier as well as the generated permission flags; listing a full command such as `jbang run build.java` does not authorize the `jbang` identifier in unattended runs.
 
 **About Thumbnails:**
 The site uses automatically generated thumbnails for faster page loading. When you add a new image to the `images/` directory:
@@ -169,6 +177,6 @@ All contributions are appreciated! 🎉
 
 ### Automated candidate discovery
 
-The **Java UI candidate discovery** Orca bot automation runs weekly on Mondays at 12:45 UTC. It searches GitHub and Maven Central for likely Java UI libraries and frameworks, checks likely matches, and creates a new dated issue with the `candidate-discovery` label only when it finds plausible candidates. It replaces the former `discover-candidates` GitHub Agentic Workflow and is no longer configured in this repository's GitHub Actions.
+The **Discover Java UI candidates** GitHub Agentic Workflow runs weekly on Monday around 13:00 UTC and can also be started manually from the Actions tab. Its Java 25/JBang collector searches GitHub and Maven Central; the agent checks likely matches and creates a new dated issue with the `candidate-discovery` label only when it finds plausible candidates. Each issue title includes the workflow run number.
 
 These are unverified leads, not automatic additions. Please check that a candidate is a Java UI library or framework and is not already listed before opening a contribution. Reddit is not currently used as a source.
