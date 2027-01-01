@@ -1,0 +1,41 @@
+name: Validate pull request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6.1.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Setup JBang
+        uses: jbangdev/setup-jbang@v0.1.1
+
+      - name: Build site with JBang
+        run: jbang run build.java
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install search build tooling
+        run: npm ci
+
+      - name: Index generated site with Pagefind
+        run: npm run search:index
+
+      - name: Run tests
+        run: npm test
